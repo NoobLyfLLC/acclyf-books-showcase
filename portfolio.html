@@ -1,0 +1,139 @@
+<title>AccLyf Books Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a founder's portfolio page for a resume link
+   IDEA a ledger: every change posts through a balanced, reviewed path, like an entry through the books
+   PICTURE the change route: rules -> AI builder -> CI -> three independent reviews -> gate -> production
+   COLOUR paper white, charcoal ink, AccLyf orange leading, one muted green for "passed"
+   TYPE Fredoka (the product wordmark face) for headings + Inter
+   LAYOUT laptop: title + figures across the top, the route full width beneath; phone: title, route as a vertical line, figures */
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F4,#121210);--card:light-dark(#FFFFFF,#1C1C19);--ink:light-dark(#171714,#F1F0EA);--muted:light-dark(#5F5D55,#AAA79C);--line:light-dark(#E5E3DC,#33322C);--or:#F5A800;--or-ink:light-dark(#8A5A00,#FFC54D);--or-soft:light-dark(#FDF1D3,#33280F);--ok:light-dark(#1F7A4D,#6FD3A0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+h1,h2,h3{font-family:Fredoka,Inter,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,50px);max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:var(--or-ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.lead{font-size:18px;max-width:60ch;margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.main{background:var(--or);border-color:var(--or);color:#171714}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font:600 34px/1.1 Fredoka,Inter,sans-serif;font-variant-numeric:tabular-nums}
+.fg span{font-size:14px;color:var(--muted)}
+.route{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 22px 26px}
+.route h2{font-size:22px}
+.route>p{color:var(--muted);margin-top:4px}
+.track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:26px}
+.track::before{content:"";position:absolute;left:8%;right:8%;top:21px;height:6px;border-radius:3px;background:var(--or)}
+.st{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:8px}
+.dot{width:48px;height:48px;border-radius:50%;background:var(--card);border:6px solid var(--or);display:grid;place-items:center;font:600 16px Fredoka,Inter,sans-serif}
+.st.gate .dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.st.live .dot{border-color:var(--ok)}
+.st b{font-size:15px}
+.st span{font-size:13px;color:var(--muted);line-height:1.4}
+.revs{display:grid;gap:6px;width:100%}
+.rv{background:var(--or-soft);border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.35}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px;align-content:start}
+.card p{color:var(--muted);font-size:15px}
+.card .k{font-size:13px;font-weight:600;color:var(--or-ink)}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.how p+p{margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);width:34%;padding-right:12px}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.shot{aspect-ratio:16/10;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-size:14px;text-align:center;padding:10px}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:860px){.top,.how{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .track{grid-template-columns:1fr;gap:18px}
+ .track::before{left:21px;right:auto;top:10px;bottom:10px;width:6px;height:auto}
+ .st{grid-template-columns:48px minmax(0,1fr);justify-items:start;text-align:left;column-gap:14px;row-gap:2px}
+ .st .dot{grid-row:span 3}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.shots{grid-template-columns:1fr}}
+</style>
+
+<section class="band"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>AccLyf Books: accounting software I designed and run with AI agents</h1>
+   <p class="lead">Cloud double-entry bookkeeping for US small businesses, live and open for early access. I'm the founder and the accountant behind its rules: I set the accounting treatments, scoped every feature, designed the controls and approved every change. The code is written by AI coding agents (Claude, through Claude Code) under rules I keep, and checked by a review setup I designed so no agent grades its own work.</p>
+   <div class="links">
+    <a class="btn main" href="https://acclyfbooks.com">acclyfbooks.com</a>
+    <a class="btn" href="https://acclyfbooks.com/try">Try a sample company</a>
+   </div>
+  </div>
+  <div class="figs">
+   <div class="fg"><b>500+</b><span>pull requests merged</span></div>
+   <div class="fg"><b>640+</b><span>database models</span></div>
+   <div class="fg"><b>480+</b><span>test files against real Postgres</span></div>
+   <div class="fg"><b>400+</b><span>reports in the catalog</span></div>
+  </div>
+ </div>
+
+ <div class="route">
+  <h2>How a change reaches production</h2>
+  <p>The agent that writes a change never approves it.</p>
+  <div class="track">
+   <div class="st"><div class="dot">1</div><b>Written rules</b><span>Accounting and code rules every agent works under</span></div>
+   <div class="st"><div class="dot">2</div><b>AI builder</b><span>Writes the change as a draft pull request</span></div>
+   <div class="st"><div class="dot">3</div><b>CI planner</b><span>Reads the diff; heavy jobs on a self-hosted Linux runner</span></div>
+   <div class="st"><div class="dot">4</div><b>Independent reviews</b>
+    <div class="revs"><div class="rv">Security review on a different model</div><div class="rv">Codex outside review</div><div class="rv">Customer-type testers</div></div></div>
+   <div class="st gate"><div class="dot">=</div><b>Gate</b><span>All green, no high or critical finding, database backed up</span></div>
+   <div class="st live"><div class="dot">&#10003;</div><b>Production</b><span>Vercel deploy, migrations only here; weekly OWASP ZAP on a throwaway copy</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Engineering I'm proud of</h2>
+ <div class="grid2">
+  <div class="card"><span class="k">Ledger integrity</span><h3>The books can't be wrong, even if the code is</h3><p>Balanced entries, integer cents, append-only postings, locked periods and an audit row per change are enforced in the service layer and again inside Postgres with triggers. Each rule has a test that tries to break it with raw SQL.</p></div>
+  <div class="card"><span class="k">Multi-tenant separation</span><h3>One database, no business sees another</h3><p>Every call runs on a server-verified context with a permission check first, and an integrity sweep runs after every test file. Next layer: a row-level security wall that works through a transaction pooler at about 4% cost per query. Proven and tested; production rollout in progress.</p></div>
+  <div class="card"><span class="k">AI with a human in the loop</span><h3>AI suggests, people approve</h3><p>Receipt reading fills empty fields, the assistant only reads, and bank suggestions post only through the normal service once a person approves. AI apps connected to the books can propose changes; every one waits for approval in the app.</p></div>
+  <div class="card"><span class="k">CI and review</span><h3>Cheap where it can be, strict where it counts</h3><p>A planner picks jobs from the diff and moves the hour-long suite to a self-hosted runner. CodeQL has a reviewed baseline, and guardrail hooks stop agents from touching live databases or secrets without my OK.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap how">
+ <div>
+  <h2>What I did, plainly</h2>
+  <p style="margin-top:12px">I don't claim to have typed this code. I decided what the product does and how the accounting works, wrote the rules the agents follow, designed the testing and review system, and made every merge and release call. Running a correctness-critical codebase this way is the skill I'd bring to a team.</p>
+ </div>
+ <table>
+  <tr><td>App</td><td>Next.js App Router, TypeScript, Tailwind</td></tr>
+  <tr><td>Data</td><td>PostgreSQL on Supabase, Prisma</td></tr>
+  <tr><td>Hosting</td><td>Vercel</td></tr>
+  <tr><td>Billing</td><td>Stripe Billing and Connect</td></tr>
+  <tr><td>AI</td><td>Claude via the Anthropic API</td></tr>
+  <tr><td>Testing</td><td>Vitest on Postgres, Playwright layout sweeps, OWASP ZAP</td></tr>
+ </table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Screens</h2>
+ <div class="shots">
+  <div class="shot">Screenshot: home (sample company)</div>
+  <div class="shot">Screenshot: bank review</div>
+  <div class="shot">Screenshot: profit and loss</div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <footer>AccLyf Books is a product of NoobLyf, LLC. Code samples linked from this page are simplified illustrations, not the product's source. Figures as of December 2026.</footer>
+</div></section>
