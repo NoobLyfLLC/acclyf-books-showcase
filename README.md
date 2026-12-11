@@ -29,8 +29,7 @@ feature, designed the controls, and reviewed and approved every change. **The co
 (Anthropic's Claude, through Claude Code) working under written rules I maintain**, and checked by a separate review
 and testing setup that I designed (described below).
 
-I think that's the honest and interesting part of this project: not "I typed every line", but how to run a large,
-correctness-critical codebase with AI agents without letting quality, security or the accounting slip.
+I didn't type the code. The interesting part is how to keep a large accounting codebase correct when AI agents write it.
 
 | | |
 | --- | --- |
@@ -39,6 +38,7 @@ correctness-critical codebase with AI agents without letting quality, security o
 | Automated test files (run against a real Postgres database) | 480+ |
 | Database migrations | 400+ |
 | Reports in the catalog | 400+ |
+| First commit to pilot-ready build | 24 days |
 
 <sub>Counts as of December 9, 2026.</sub>
 
@@ -59,7 +59,7 @@ Architecture diagrams: [`docs/architecture.md`](docs/architecture.md).
 
 ---
 
-## Engineering I'm proud of
+## What I'd show an engineer
 
 ### 1. The ledger can't be wrong, even if the code is
 
@@ -76,7 +76,7 @@ Each rule has a test that tries to break it with raw SQL. Illustration: [`snippe
 
 ### 2. Multi-tenant separation, and a database wall behind it
 
-Every business's data lives in one shared database, so separation is the whole game.
+Every business's data lives in one shared database, so keeping each business's data apart matters more than anything else.
 
 - Every business-scoped function takes a verified context (who you are, which business, what you may do), checks a
   permission first, and filters every query by that business. Client-supplied business ids are never trusted.
@@ -90,7 +90,7 @@ if a query forgets its filter. The hard part was making it work through a transa
 leaking settings between requests and without a performance hit. The approach sends the scope and the query in one
 network round trip, so the settings live for exactly that query. In local benchmarks through a pooler it cost about
 4% per query versus ~3.5x for the naive "own transaction per query" approach, and a stress test of 400 mixed concurrent
-queries showed no leaks. It's proven and tested; rollout to production is staged and still in progress.
+queries showed no leaks.
 
 Illustration: [`snippets/ts/tenant-context.ts`](snippets/ts/tenant-context.ts), [`snippets/ts/db-wall-scope.ts`](snippets/ts/db-wall-scope.ts).
 
@@ -158,8 +158,8 @@ From the app's sample companies (fictional names and figures).
 
 ## About me
 
-Accountant, bookkeeping firm owner, and founder of NoobLyf, LLC. I direct the product, set the accounting rules and
-review every change; AI agents write the code under those rules.
+Accountant with 5+ years in accounting, audit and tax, owner of a bookkeeping firm, and founder of NoobLyf, LLC.
+I write the accounting rules and approve every change; AI agents write the code under those rules.
 
 ---
 
